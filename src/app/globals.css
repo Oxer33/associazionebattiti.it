@@ -1,0 +1,121 @@
+/* =============================================================================
+   GLOBAL STYLES - Associazione Battiti
+   Design System: Bianco, Rosa, Terracotta
+   ============================================================================= */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- CSS VARIABLES --- */
+:root {
+  --color-battiti: #e51d1d;
+  --color-rosa: #f07575;
+  --color-terracotta: #e2642b;
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-light: #6b7280;
+  --nav-height: 80px;
+}
+
+/* --- BASE STYLES --- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-gray-900 font-sans;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar personalizzata */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-battiti-400 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-battiti-500;
+  }
+
+  /* Selection color */
+  ::selection {
+    @apply bg-battiti-100 text-battiti-900;
+  }
+}
+
+/* --- COMPONENT STYLES --- */
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-lg rounded-2xl;
+  }
+
+  /* Gradient button primario */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-3.5 
+           bg-gradient-to-r from-battiti-500 to-battiti-600 
+           text-white font-semibold rounded-full 
+           shadow-lg shadow-battiti-500/25
+           hover:shadow-xl hover:shadow-battiti-500/30 
+           hover:scale-105 
+           active:scale-95
+           transition-all duration-300 ease-out;
+  }
+
+  /* Gradient button secondario */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-3.5 
+           bg-white text-battiti-600 font-semibold rounded-full 
+           border-2 border-battiti-200
+           hover:bg-battiti-50 hover:border-battiti-300
+           hover:scale-105
+           active:scale-95
+           transition-all duration-300 ease-out;
+  }
+
+  /* Section padding standard */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  /* Container standard */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Testo con keyword in corsivo - highlight sottile */
+  .keyword-highlight {
+    @apply italic text-battiti-600 font-medium;
+  }
+
+  /* Heading gradient */
+  .heading-gradient {
+    @apply bg-gradient-to-r from-battiti-600 via-rosa-500 to-terracotta-500 
+           bg-clip-text text-transparent;
+  }
+}
+
+/* --- UTILITY STYLES --- */
+@layer utilities {
+  /* Animazione parallax */
+  .parallax {
+    will-change: transform;
+  }
+
+  /* Nascondere scrollbar ma mantenere scroll */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
